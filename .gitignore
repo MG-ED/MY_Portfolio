@@ -41,3 +41,5 @@ Thumbs.db
 # ---- Testing / coverage ----
 coverage
 *.pem
+
+/public/downloads/QUANTIX-UPDATED-portable-x64.exe

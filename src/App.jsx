@@ -5,10 +5,12 @@ import About from './components/About'
 import Services from './components/Services'
 import Portfolio from './components/Portfolio'
 import Certificate from './components/Certificate'
+import ScrollProgress from './components/ScrollProgress'
 
 function App() {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
