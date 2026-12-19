@@ -1492,6 +1492,84 @@ p {
   font-size: 13px;
 }
 
+.resume-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(5px);
+  animation: fade-in 0.18s var(--ease-out) both;
+}
+
+.resume-notice__dialog {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 36px 30px 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  animation: fade-up 0.22s var(--ease-out) both;
+}
+
+.resume-notice__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.resume-notice__close:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.resume-notice__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border: 1px solid rgba(255, 59, 48, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 59, 48, 0.1);
+  color: var(--accent);
+}
+
+.resume-notice__title {
+  margin-top: 4px;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.resume-notice__message {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.resume-notice__okay {
+  justify-content: center;
+  min-width: 120px;
+  margin-top: 22px;
+}
+
 .contact-modal__field {
   margin-top: 20px;
   border: none;

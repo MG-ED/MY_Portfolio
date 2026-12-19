@@ -1,11 +1,19 @@
-import { Download } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { AlertTriangle, Download, X } from 'lucide-react'
 import Button from './Button'
 
-// Put your resume PDF in the project's `public` folder with exactly this
-// file name (or change the name here to match your file).
-const RESUME_FILE = 'Edison_Estrabela_Resume.pdf'
-
 function ExperienceSection() {
+  const [isMaintenanceOpen, setIsMaintenanceOpen] = useState(false)
+
+  useEffect(() => {
+    if (!isMaintenanceOpen) return undefined
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setIsMaintenanceOpen(false)
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [isMaintenanceOpen])
+
   return (
     <section className="experience" aria-labelledby="experience-heading">
       <div className="experience__col">
@@ -24,8 +32,7 @@ function ExperienceSection() {
         </p>
 
         <Button
-          href={`${import.meta.env.BASE_URL}${RESUME_FILE}`}
-          download={RESUME_FILE}
+          onClick={() => setIsMaintenanceOpen(true)}
           variant="solid"
           className="experience__link"
           icon={<Download size={15} strokeWidth={2.25} aria-hidden="true" />}
@@ -33,6 +40,43 @@ function ExperienceSection() {
           Download resume
         </Button>
       </div>
+
+      {isMaintenanceOpen && (
+        <div
+          className="resume-notice"
+          onMouseDown={(event) => { if (event.target === event.currentTarget) setIsMaintenanceOpen(false) }}
+        >
+          <div
+            className="resume-notice__dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="resume-notice-title"
+            aria-describedby="resume-notice-message"
+          >
+            <button
+              className="resume-notice__close"
+              type="button"
+              onClick={() => setIsMaintenanceOpen(false)}
+              aria-label="Close warning"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+            <span className="resume-notice__icon"><AlertTriangle size={22} aria-hidden="true" /></span>
+            <p className="section-eyebrow">Notice</p>
+            <h2 className="resume-notice__title" id="resume-notice-title">Resume unavailable</h2>
+            <p className="resume-notice__message" id="resume-notice-message">
+              This is not available due to maintenance.
+            </p>
+            <button
+              className="btn btn--solid resume-notice__okay"
+              type="button"
+              onClick={() => setIsMaintenanceOpen(false)}
+            >
+              <span>Okay</span>
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
