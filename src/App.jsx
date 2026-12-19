@@ -6,6 +6,7 @@ import Services from './components/Services'
 import Portfolio from './components/Portfolio'
 import Certificate from './components/Certificate'
 import ScrollProgress from './components/ScrollProgress'
+import PortfolioChat from './components/PortfolioChat'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Portfolio />
         <Certificate />
       </main>
+      <PortfolioChat />
     </>
   )
 }
