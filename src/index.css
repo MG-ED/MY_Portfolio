@@ -988,6 +988,14 @@ p {
   pointer-events: none;
 }
 
+.portfolio-card__destination--desktop {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: inherit;
+}
+
 .portfolio-card__quantix {
   display: flex;
   width: 100%;
@@ -1088,6 +1096,14 @@ p {
   justify-content: center;
   width: 100%;
   margin-top: 18px;
+}
+
+.portfolio-card__availability {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
 }
 
 .portfolio-card__placeholder {

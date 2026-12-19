@@ -30,7 +30,6 @@ const FRONTEND_PROJECTS = [
   },
   {
     title: 'Quantix',
-    url: '/downloads/QUANTIX-UPDATED-portable-x64.exe',
     type: 'desktop',
   },
 ]
@@ -44,12 +43,19 @@ function getFigmaEmbedUrl(url) {
 function Portfolio() {
   const [activeDesign, setActiveDesign] = useState(0)
   const [activeFrontend, setActiveFrontend] = useState(0)
+  const [showQuantixNotice, setShowQuantixNotice] = useState(false)
   const design = DESIGNS[activeDesign]
   const frontendProject = FRONTEND_PROJECTS[activeFrontend]
   const showPrevious = () => setActiveDesign((index) => (index - 1 + DESIGNS.length) % DESIGNS.length)
   const showNext = () => setActiveDesign((index) => (index + 1) % DESIGNS.length)
-  const showPreviousFrontend = () => setActiveFrontend((index) => (index - 1 + FRONTEND_PROJECTS.length) % FRONTEND_PROJECTS.length)
-  const showNextFrontend = () => setActiveFrontend((index) => (index + 1) % FRONTEND_PROJECTS.length)
+  const showPreviousFrontend = () => {
+    setActiveFrontend((index) => (index - 1 + FRONTEND_PROJECTS.length) % FRONTEND_PROJECTS.length)
+    setShowQuantixNotice(false)
+  }
+  const showNextFrontend = () => {
+    setActiveFrontend((index) => (index + 1) % FRONTEND_PROJECTS.length)
+    setShowQuantixNotice(false)
+  }
 
   return (
     <section id="portfolio" className="portfolio" aria-labelledby="portfolio-heading">
@@ -112,17 +118,14 @@ function Portfolio() {
         <Reveal as="article" className="portfolio-card portfolio-card--design">
           <h3 className="portfolio-card__title">Frontend Development</h3>
           <div className="portfolio-card__preview">
-            <a
-              className={`portfolio-card__destination${frontendProject.type === 'web' ? ' portfolio-card__destination--live' : ''}`}
-              href={frontendProject.url}
-              target={frontendProject.type === 'web' ? '_blank' : undefined}
-              rel={frontendProject.type === 'web' ? 'noopener noreferrer' : undefined}
-              download={frontendProject.type === 'desktop' ? true : undefined}
-              aria-label={frontendProject.type === 'web'
-                ? `Open ${frontendProject.title} live website in a new tab`
-                : `Download ${frontendProject.title} desktop app`}
-            >
-              {frontendProject.type === 'web' ? (
+            {frontendProject.type === 'web' ? (
+              <a
+                className="portfolio-card__destination portfolio-card__destination--live"
+                href={frontendProject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${frontendProject.title} live website in a new tab`}
+              >
                 <iframe
                   key={frontendProject.title}
                   src={frontendProject.url}
@@ -131,15 +134,22 @@ function Portfolio() {
                   scrolling="no"
                   tabIndex={-1}
                 />
-              ) : (
+              </a>
+            ) : (
+              <button
+                className="portfolio-card__destination portfolio-card__destination--desktop"
+                type="button"
+                onClick={() => setShowQuantixNotice(true)}
+                aria-label="Quantix desktop app is still in development"
+              >
                 <div className="portfolio-card__quantix" aria-hidden="true">
                   <img className="portfolio-card__quantix-mark" src="/designs/quantix-mark-256.png" alt="" />
                   <strong>QUANTIX</strong>
                   <span>Desktop application</span>
                   <span className="portfolio-card__quantix-platform">WINDOWS · x64</span>
                 </div>
-              )}
-            </a>
+              </button>
+            )}
             <span className="portfolio-card__counter" aria-live="polite">
               {activeFrontend + 1} / {FRONTEND_PROJECTS.length} · {frontendProject.title}
             </span>
@@ -161,14 +171,19 @@ function Portfolio() {
             </button>
           </div>
           {frontendProject.type === 'desktop' && (
-            <a
+            <button
               className="btn btn--solid portfolio-card__view-design"
-              href={frontendProject.url}
-              download
+              type="button"
+              onClick={() => setShowQuantixNotice(true)}
             >
               <span>Download Quantix</span>
               <ArrowDownToLine size={16} aria-hidden="true" />
-            </a>
+            </button>
+          )}
+          {showQuantixNotice && frontendProject.type === 'desktop' && (
+            <p className="portfolio-card__availability" role="status">
+              Sorry, the Quantix desktop app isn&rsquo;t available yet. It&rsquo;s still in development.
+            </p>
           )}
         </Reveal>
 
